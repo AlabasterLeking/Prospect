@@ -1,0 +1,48 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prospect:ruby"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prospect:sapphire"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prospect:topaz"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 3.0,
+                "min": 1.0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "prospect:rock_candy",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prospect:golden_pan"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "prospect:inject/simple_dungeon"
+}

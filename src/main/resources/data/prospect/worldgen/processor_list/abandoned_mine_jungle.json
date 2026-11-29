@@ -180,7 +180,14 @@
         "minecraft:raw_iron_block": "prospect:chests/abandoned_mine_iron",
         "minecraft:raw_gold_block": "prospect:chests/abandoned_mine_gold",
         "minecraft:coal_block": "prospect:chests/abandoned_mine_coal"
-      }
+      },
+      "ore_chance": 0.7,
+      "ore_targets": [
+        "minecraft:coal_ore",
+        "minecraft:copper_ore",
+        "minecraft:iron_ore",
+        "minecraft:gold_ore"
+      ]
     },
     {
       "processor_type": "prospect:cave_in",
@@ -811,18 +818,6 @@
               "shape": "straight",
               "waterlogged": "false"
             }
-          }
-        },
-        {
-          "input_predicate": {
-            "predicate_type": "minecraft:block_match",
-            "block": "minecraft:coal_ore"
-          },
-          "location_predicate": {
-            "predicate_type": "minecraft:always_true"
-          },
-          "output_state": {
-            "Name": "minecraft:copper_ore"
           }
         },
         {

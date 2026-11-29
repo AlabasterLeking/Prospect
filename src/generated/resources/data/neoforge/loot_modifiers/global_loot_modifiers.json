@@ -1,0 +1,22 @@
+{
+  "entries": [
+    "prospect:mine_ore_theme",
+    "prospect:inject/abandoned_mineshaft",
+    "prospect:inject/village_toolsmith",
+    "prospect:inject/village_armorer",
+    "prospect:inject/village_cartographer",
+    "prospect:inject/village_house",
+    "prospect:inject/ruined_portal",
+    "prospect:inject/stronghold",
+    "prospect:inject/desert_pyramid",
+    "prospect:inject/jungle_temple",
+    "prospect:inject/treasure",
+    "prospect:inject/simple_dungeon",
+    "prospect:inject/desert_archaeology",
+    "prospect:inject/trail_ruins_archaeology",
+    "prospect:inject/fishing_treasure",
+    "prospect:inject/toolsmith_gift",
+    "prospect:inject/cartographer_gift"
+  ],
+  "replace": false
+}

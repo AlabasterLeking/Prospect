@@ -13,8 +13,10 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
@@ -323,6 +325,7 @@ public class GrapplingHookEntity extends AbstractArrow {
         setReelLength(Math.max(MIN_LENGTH, distance));
         entityData.set(ANCHORED, true);
         level().playSound(null, getX(), getY(), getZ(), getDefaultHitGroundSoundEvent(), SoundSource.PLAYERS, 1.0F, 1.0F);
+        wear(owner);
         return true;
     }
 
@@ -431,6 +434,7 @@ public class GrapplingHookEntity extends AbstractArrow {
         entityData.set(LENGTH, (float) Math.max(MIN_LENGTH, distance));
         setReelLength(Math.max(MIN_LENGTH, distance));
         entityData.set(ANCHORED, true);
+        wear(owner);
     }
 
     @Override
@@ -476,6 +480,32 @@ public class GrapplingHookEntity extends AbstractArrow {
         setPos(target.getX(), target.getY(ATTACH_HEIGHT), target.getZ());
         setDeltaMovement(Vec3.ZERO);
         level().playSound(null, getX(), getY(), getZ(), ProspectSounds.GRAPPLING_HOOK_HIT_ENTITY.get(), SoundSource.PLAYERS, 0.8F, 1.0F);
+        wear(owner);
+    }
+
+    private void wear(Player owner) {
+        if (!(level() instanceof ServerLevel server)) return;
+        if (isThrown()) {
+            for (InteractionHand hand : InteractionHand.values()) {
+                ItemStack held = owner.getItemInHand(hand);
+                if (held.is(ProspectModItems.GRAPPLING_HOOK.get())) {
+                    held.hurtAndBreak(1, owner, LivingEntity.getSlotForHand(hand));
+                    return;
+                }
+            }
+            return;
+        }
+        if (pickup != Pickup.ALLOWED) return;
+        ItemStack stack = getPickupItemStackOrigin().copy();
+        boolean[] broken = {false};
+        stack.hurtAndBreak(1, server, owner instanceof ServerPlayer player ? player : null, item -> broken[0] = true);
+        if (broken[0]) {
+            pickup = Pickup.DISALLOWED;
+            level().playSound(null, owner.getX(), owner.getY(), owner.getZ(), SoundEvents.ITEM_BREAK, SoundSource.PLAYERS, 0.8F, 0.8F + level().getRandom().nextFloat() * 0.4F);
+            snap();
+            return;
+        }
+        setPickupItemStack(stack);
     }
 
     @Override

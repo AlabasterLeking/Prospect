@@ -1,0 +1,24 @@
+{
+  "type": "prospect:replace_with_table",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:gameplay/fishing"
+    },
+    {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+        "type_specific": {
+          "type": "minecraft:fishing_hook",
+          "in_open_water": true
+        }
+      }
+    },
+    {
+      "chance": 0.015,
+      "condition": "minecraft:random_chance"
+    }
+  ],
+  "table": "prospect:inject/fishing_treasure"
+}

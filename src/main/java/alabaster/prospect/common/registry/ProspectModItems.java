@@ -45,7 +45,7 @@ public class ProspectModItems {
     public static final Supplier<Item> MINING_HELMET = registerWithTab("mining_helmet",
             () -> new MiningHelmetItem(basicItem().stacksTo(1)));
     public static final Supplier<Item> GRAPPLING_HOOK = registerWithTab("grappling_hook",
-            () -> new GrapplingHookItem(basicItem().stacksTo(16)));
+            () -> new GrapplingHookItem(basicItem().durability(128)));
 
     // Explosives
     public static final Supplier<Item> DYNAMITE = registerWithTab("dynamite",

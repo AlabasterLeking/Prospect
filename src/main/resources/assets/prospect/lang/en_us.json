@@ -427,5 +427,7 @@
   "prospect.configuration.couplingReach": "Coupling Reach",
   "prospect.configuration.couplingSpacing": "Coupling Spacing",
   "prospect.configuration.couplingSnapDistance": "Chain Snap Distance",
-  "prospect.configuration.maxTrainLength": "Max Train Length"
+  "prospect.configuration.maxTrainLength": "Max Train Length",
+  "prospect.configuration.moddedOres": "Modded Ore Mines",
+  "prospect.configuration.moddedOreBlacklist": "Modded Ore Blacklist"
 }

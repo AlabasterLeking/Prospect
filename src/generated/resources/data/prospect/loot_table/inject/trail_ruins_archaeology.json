@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:archaeology",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "prospect:ruby"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prospect:sapphire"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prospect:topaz"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "prospect:inject/trail_ruins_archaeology"
+}

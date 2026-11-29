@@ -41,6 +41,7 @@ public class Prospect {
         ProspectSounds.SOUNDS.register(modEventBus);
         ProspectMobEffects.MOB_EFFECTS.register(modEventBus);
         ProspectMapDecorations.MAP_DECORATIONS.register(modEventBus);
+        ProspectLootModifiers.LOOT_MODIFIERS.register(modEventBus);
         ProspectingGems.bootstrap();
 
         modEventBus.addListener(this::commonSetup);

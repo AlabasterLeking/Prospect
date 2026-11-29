@@ -1,6 +1,7 @@
 package alabaster.prospect.data;
 
 import alabaster.prospect.Prospect;
+import alabaster.prospect.common.registry.ProspectEnchantments;
 import alabaster.prospect.common.registry.ProspectTrimMaterials;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistrySetBuilder;
@@ -14,7 +15,8 @@ import java.util.concurrent.CompletableFuture;
 
 public class DatapackProvider extends DatapackBuiltinEntriesProvider {
     public static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
-            .add(Registries.TRIM_MATERIAL, ProspectTrimMaterials::bootstrap);
+            .add(Registries.TRIM_MATERIAL, ProspectTrimMaterials::bootstrap)
+            .add(Registries.ENCHANTMENT, ProspectEnchantments::bootstrap);
 
     public DatapackProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries, BUILDER, Set.of(Prospect.MODID));

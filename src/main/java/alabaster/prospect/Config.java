@@ -8,6 +8,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.common.TranslatableEnum;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
@@ -39,6 +40,8 @@ public class Config {
     public static ModConfigSpec.DoubleValue MINE_ZOMBIE_PROSPECTOR_CHANCE;
     public static ModConfigSpec.BooleanValue MINE_CAVE_INS;
     public static ModConfigSpec.BooleanValue MINE_THEMED_LOOT;
+    public static ModConfigSpec.BooleanValue MODDED_ORES;
+    public static ModConfigSpec.ConfigValue<List<? extends String>> MODDED_ORE_BLACKLIST;
     public static final Map<String, Feature> FEATURES = new HashMap<>();
     public static ModConfigSpec.BooleanValue ZOMBIE_PROSPECTOR_SPAWNS;
     public static ModConfigSpec.BooleanValue GRAPPLE_PULL_PLAYERS;
@@ -219,6 +222,12 @@ public class Config {
         MINE_THEMED_LOOT = COMMON_BUILDER
                 .comment("Whether mine chests add extra loot matching the ore the mine was dug for.")
                 .define("themedLoot", true);
+        MODDED_ORES = COMMON_BUILDER
+                .comment("Whether mines and camps can be themed around ores from other mods. Ores are found automatically from the c:storage_blocks/raw_<metal> and c:ores/<metal> tags, and each one is as likely as an average vanilla ore.")
+                .define("moddedOres", true);
+        MODDED_ORE_BLACKLIST = COMMON_BUILDER
+                .comment("Modded ores mines should never be themed around. Accepts a metal name (uranium), a mod id (mekanism), or a raw block or ore id (mekanism:raw_osmium_block).")
+                .defineListAllowEmpty("moddedOreBlacklist", List.of(), () -> "", value -> value instanceof String);
         COMMON_BUILDER.pop();
 
         COMMON_BUILDER.pop();

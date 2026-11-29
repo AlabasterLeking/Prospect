@@ -1,0 +1,23 @@
+{
+  "type": "prospect:replace_with_table",
+  "conditions": [
+    {
+      "condition": "minecraft:any_of",
+      "terms": [
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:archaeology/trail_ruins_common"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:archaeology/trail_ruins_rare"
+        }
+      ]
+    },
+    {
+      "chance": 0.1,
+      "condition": "minecraft:random_chance"
+    }
+  ],
+  "table": "prospect:inject/trail_ruins_archaeology"
+}

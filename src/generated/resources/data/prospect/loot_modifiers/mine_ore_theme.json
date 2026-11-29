@@ -1,0 +1,9 @@
+{
+  "type": "prospect:mine_ore_theme",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "prospect:chests/abandoned_mine"
+    }
+  ]
+}

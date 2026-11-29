@@ -92,6 +92,7 @@ public class ProspectItemTags extends ItemTagsProvider {
 
         tag(ItemTags.DURABILITY_ENCHANTABLE)
                 .add(ProspectModItems.PROSPECTING_PICKAXE.get())
+                .add(ProspectModItems.GRAPPLING_HOOK.get())
                 .add(ProspectModItems.COPPER_PAN.get())
                 .add(ProspectModItems.IRON_PAN.get())
                 .add(ProspectModItems.GOLDEN_PAN.get())
